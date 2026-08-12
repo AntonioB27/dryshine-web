@@ -1,15 +1,25 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { sendContactMessage, type ContactState } from "@/app/actions/sendContact";
 
 const initialState: ContactState = { status: "idle", message: "" };
 
 export default function ContactForm() {
   const [state, formAction, pending] = useActionState(sendContactMessage, initialState);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Clear the fields after a successful submit so the (still-populated) form
+  // sitting under the success message doesn't invite an accidental duplicate
+  // submit.
+  useEffect(() => {
+    if (state.status === "success") {
+      formRef.current?.reset();
+    }
+  }, [state.status]);
 
   return (
-    <form action={formAction} className="mt-8 grid gap-4 max-w-md mx-auto text-left">
+    <form ref={formRef} action={formAction} className="mt-8 grid gap-4 max-w-md mx-auto text-left">
       <input
         name="name"
         placeholder="Ime i prezime"

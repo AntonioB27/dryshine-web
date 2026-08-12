@@ -3,7 +3,7 @@ import { reviews } from "@/lib/reviews";
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <div className="text-primary" aria-label={`${rating} od 5 zvjezdica`}>
+    <div className="text-primary" role="img" aria-label={`${rating} od 5 zvjezdica`}>
       {"★".repeat(rating)}
       <span className="text-body/30">{"★".repeat(5 - rating)}</span>
     </div>
