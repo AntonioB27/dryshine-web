@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DryShine
 
-## Getting Started
+Marketing website (Croatian) for DryShine, a Split-based deep-cleaning service
+for cars, carpets, and furniture. Built with Next.js.
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other useful commands:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test        # run the test suite (Vitest)
+npm run lint    # run ESLint
+npm run build   # production build
+```
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local` and fill in real values:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cp .env.example .env.local
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `RESEND_API_KEY` — API key used to send contact-form emails via [Resend](https://resend.com).
+- `CONTACT_TO_EMAIL` — the email address that receives contact-form submissions.
 
-## Deploy on Vercel
+If `RESEND_API_KEY` is missing, the site still renders normally; only
+submitting the contact form will show a graceful Croatian error message
+instead of sending an email.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Before going live
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` to real values (not the placeholders in `.env.example`).
+- [ ] The `from` address in `app/actions/sendContact.ts` (`upiti@dryshine-split.example`) is a placeholder `.example` domain. Replace it with a real, Resend-verified sending domain — the contact form cannot deliver email until this is done.
+- [ ] The reviews in `lib/reviews.ts` are fictional placeholders. Replace them with real customer reviews when available.
+- [ ] The images in `public/images/` are placeholder AI-generated visuals. Replace them with real photos once the client provides them.
