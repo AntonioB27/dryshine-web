@@ -1,6 +1,6 @@
 "use server";
 
-import { resend, CONTACT_TO_EMAIL } from "@/lib/resend";
+import { getResendClient, CONTACT_TO_EMAIL } from "@/lib/resend";
 import { validateContactForm } from "@/lib/validateContactForm";
 
 export type ContactState = { status: "idle" | "success" | "error"; message: string };
@@ -18,6 +18,14 @@ export async function sendContactMessage(
   const { valid, errors } = validateContactForm(data);
   if (!valid) {
     return { status: "error", message: Object.values(errors).join(" ") };
+  }
+
+  const resend = getResendClient();
+  if (!resend) {
+    return {
+      status: "error",
+      message: "Nešto je pošlo po zlu. Pokušajte ponovno ili nas nazovite izravno na +385 91 730 7839.",
+    };
   }
 
   try {
